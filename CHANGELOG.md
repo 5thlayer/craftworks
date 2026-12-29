@@ -4,6 +4,8 @@ Written for players and pack authors: what the Personal Assembler does, and what
 
 ## Unreleased
 
+## 0.11.8
+
 - Craftworks requires Groundworks 0.8.0 or later, below 0.9, so update both together. With it, a Stretch starts with a key of its own, `N` by default, instead of a sneak-click, for ladders, chains and other mods' belts and pipes; the Assemblers place and swap tiers as before (5thlayer/groundworks#89).
 
 ## 0.11.7
