@@ -8,11 +8,11 @@ plugins {
 // the one the Mod is built and run against and the one CI builds from its tag. neoforge.mods.toml names each as ${<name>_range}.
 libworks {
     // Required, and never jar-in-jar: the Mod and the other mods on Groundworks share one copy (FactoryWorks
-    // ADR-0115). Capped below the next minor, 0.6, which moves when the Mod takes it.
+    // ADR-0115). Capped below the next minor, which moves when the Mod takes it.
     upstream('groundworks') {
         // Groundworks' tags are v<version> too.
         tagPrefix = 'v'
-        range = '[0.7.0,0.8)'
+        range = '[0.8.0,0.9)'
     }
     // Optional to players, and on the dev client so a Fluid Connection can be tried against its pipes, which
     // draw an arm toward one. The Mod names no Pipeworks type: a pipe reaches a connection through the fluid
@@ -20,7 +20,8 @@ libworks {
     upstream('pipeworks') {
         optional = true
         // 0.3.1 gives its Jade option the translation Jade's dev-only check asserts on (pipeworks#25), and 0.4.2
-        // stands on Groundworks 0.7, as the Mod does.
+        // is the least on Groundworks 0.7. It refuses the Mod's Groundworks 0.8, so the dev client can't start
+        // until this names a Pipeworks release that takes 0.8; the game tests run without Pipeworks.
         range = '[0.4.2,)'
     }
     // Nested by jar-in-jar, so players install nothing more; FML loads the newest nested copy in range,
